@@ -50,7 +50,7 @@ static inline void spin_lock(lock_t* lock)
 
 static inline void spin_unlock(lock_t* lock)
 {
-	*(lock) = 0;
+	__sync_lock_release(lock);
 }
 
 static inline void bar_init(barrier_t* barr, unsigned long num_threads)
